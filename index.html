@@ -1,0 +1,36 @@
+<body>
+<center>
+<h3>Đang tải video TikTok không logo...</h3>
+<div id="result"></div>
+</center>
+
+<script>
+// Lấy link TikTok đã lưu trên Google Sites
+async function taiVideo() {
+    const url = localStorage.getItem("last_tiktok"); 
+    if (!url) {
+        document.getElementById("result").innerHTML = "Chưa có link TikTok!";
+        return;
+    }
+
+    // Gọi API Snaptik
+    const api = "https://api.snaptik.link/st?url=" + encodeURIComponent(url);
+
+    try {
+        const res = await fetch(api);
+        const data = await res.json();
+
+        if (data.video && data.video.noWatermark) {
+            window.location.href = data.video.noWatermark; // tự tải video
+        } else {
+            document.getElementById("result").innerHTML = "Không lấy được video!";
+        }
+
+    } catch (e) {
+        document.getElementById("result").innerHTML = "Lỗi server!";
+    }
+}
+
+taiVideo();
+</script>
+</body>
